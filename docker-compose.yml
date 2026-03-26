@@ -1,0 +1,25 @@
+version: '3.7'
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: compreface
+      POSTGRES_PASSWORD: compreface
+      POSTGRES_DB: compreface
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  compreface:
+    image: exadel/compreface:latest
+    ports:
+      - "8000:8000"
+    environment:
+      POSTGRES_USER: compreface
+      POSTGRES_PASSWORD: compreface
+      POSTGRES_DB: compreface
+      POSTGRES_URL: jdbc:postgresql://postgres:5432/compreface
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
